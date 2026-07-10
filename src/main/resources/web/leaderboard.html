@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Leaderboard</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #1e1e2e; color: #cdd6f4;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 40px 20px; min-height: 100vh;
+        }
+        h1 { font-size: 2rem; color: #f9e2af; margin-bottom: 6px; }
+        .subtitle { color: #a6adc8; font-size: 0.9rem; margin-bottom: 32px; }
+
+        table {
+            width: 100%; max-width: 680px; border-collapse: collapse;
+            background: #313244; border-radius: 14px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        thead tr { background: #45475a; }
+        th {
+            padding: 14px 20px; text-align: center; font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 0.08em; color: #89b4fa;
+        }
+        td { padding: 14px 20px; text-align: center; border-bottom: 1px solid #45475a; }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover td { background: rgba(137,180,250,0.07); }
+
+        .rank-1 .name-cell { color: #f9e2af; font-weight: 700; }
+        .rank-2 .name-cell { color: #cba6f7; font-weight: 700; }
+        .rank-3 .name-cell { color: #a6e3a1; font-weight: 700; }
+        .wpm-cell { font-weight: 800; font-size: 1.15rem; color: #a6e3a1; }
+
+        #status { color: #f38ba8; margin-top: 24px; font-size: 0.95rem; }
+        #refresh-btn {
+            margin-top: 24px; padding: 10px 30px; background: #313244;
+            color: #89b4fa; border: 2px solid #89b4fa; border-radius: 8px;
+            font-size: 0.95rem; cursor: pointer; transition: background 0.2s;
+        }
+        #refresh-btn:hover { background: #89b4fa; color: #1e1e2e; }
+    </style>
+</head>
+<body>
+
+<h1>🏆 Leaderboard</h1>
+<p class="subtitle">Top typists ranked by best Words Per Minute</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Rank</th><th>Username</th><th>Best WPM</th>
+        <th>Avg Accuracy</th><th>Tests Taken</th>
+    </tr>
+    </thead>
+    <tbody id="lb-body">
+    <tr><td colspan="5" style="color:#a6adc8; padding:30px;">Loading...</td></tr>
+    </tbody>
+</table>
+
+<p id="status"></p>
+<button id="refresh-btn" onclick="loadLeaderboard()">↻ Refresh</button>
+
+<script>
+    const MEDALS = ['🥇','🥈','🥉'];
+
+    async function loadLeaderboard() {
+        const body   = document.getElementById('lb-body');
+        const status = document.getElementById('status');
+        body.innerHTML = '<tr><td colspan="5" style="color:#a6adc8;padding:30px;">Loading...</td></tr>';
+        status.textContent = '';
+        try {
+            const res  = await fetch('http://localhost:9090/leaderboard');
+            const data = await res.json();
+            if (!data || data.length === 0) {
+                body.innerHTML = '<tr><td colspan="5" style="color:#a6adc8;padding:30px;">No results yet!</td></tr>';
+                return;
+            }
+            body.innerHTML = '';
+            data.forEach((row, i) => {
+                const tr = document.createElement('tr');
+                tr.className = i < 3 ? 'rank-' + (i + 1) : '';
+                tr.innerHTML = `
+            <td>${i < 3 ? MEDALS[i] : (i + 1)}</td>
+            <td class="name-cell">${row.username}</td>
+            <td class="wpm-cell">${row.best_wpm}</td>
+            <td>${parseFloat(row.avg_accuracy).toFixed(1)}%</td>
+            <td>${row.total_tests || '—'}</td>`;
+                body.appendChild(tr);
+            });
+        } catch (e) {
+            body.innerHTML = '';
+            status.textContent = '⚠️ Could not connect to server.';
+        }
+    }
+
+    loadLeaderboard();
+</script>
+</body>
+</html>

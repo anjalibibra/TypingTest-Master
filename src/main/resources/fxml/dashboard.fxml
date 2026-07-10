@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.typingtest.controller.DashboardController"
+      spacing="20" alignment="CENTER"
+      style="-fx-background-color:#1e1e2e; -fx-padding:60;">
+
+    <Label fx:id="welcomeLabel" text="Welcome!"
+           style="-fx-font-size:26; -fx-font-weight:bold; -fx-text-fill:#cdd6f4;"/>
+    <Label fx:id="skillLabel" text="Skill Level: Loading..."
+           style="-fx-font-size:14; -fx-text-fill:#a6adc8;"/>
+
+    <Separator prefWidth="350"/>
+
+    <Button text="⌨   Start Typing Test" onAction="#openTypingTest" prefWidth="320"
+            style="-fx-padding:16; -fx-font-size:15; -fx-font-weight:bold;
+                   -fx-background-color:#89b4fa; -fx-text-fill:#1e1e2e;
+                   -fx-background-radius:10; -fx-cursor:hand;"/>
+
+    <Button text="🏆   View Leaderboard" onAction="#openLeaderboard" prefWidth="320"
+            style="-fx-padding:16; -fx-font-size:15; -fx-font-weight:bold;
+                   -fx-background-color:#f9e2af; -fx-text-fill:#1e1e2e;
+                   -fx-background-radius:10; -fx-cursor:hand;"/>
+
+    <Button text="📊   My Analytics" onAction="#openAnalytics" prefWidth="320"
+            style="-fx-padding:16; -fx-font-size:15; -fx-font-weight:bold;
+                   -fx-background-color:#cba6f7; -fx-text-fill:#1e1e2e;
+                   -fx-background-radius:10; -fx-cursor:hand;"/>
+
+    <Separator prefWidth="350"/>
+
+    <Button text="Logout" onAction="#logout" prefWidth="320"
+            style="-fx-padding:12; -fx-font-size:13;
+                   -fx-background-color:#45475a; -fx-text-fill:#cdd6f4;
+                   -fx-background-radius:10; -fx-cursor:hand;"/>
+</VBox>
